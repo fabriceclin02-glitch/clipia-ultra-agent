@@ -58,6 +58,7 @@ a{color:var(--acc)}
   <img src="icon-512.png" alt="Super Clipia Ultra Agent">
   <h1>Super Clipia Ultra Agent</h1>
   <p class="sub">Le plus gros cerveau de Clipia, avec toute son équipe — et ArtCraft complet.</p>
+  <p class="sub" style="margin-top:8px"><span class="badge">100 % LOCAL — AUCUN SERVEUR</span> · <span class="badge">TÉLÉCHARGEABLE SUR TOUTES LES PLATEFORMES</span> · <span class="badge">OPEN SOURCE — MIT</span></p>
   <button id="installBtn">📲 Installer l'application</button>
   <div class="stats">
     <div class="stat"><b>28</b><span>agents</span></div>
@@ -88,7 +89,7 @@ a{color:var(--acc)}
     <div id="missionList"></div>
   </section>
   <section id="telechargements">
-    <div class="note"><b>Fonctionnement en local, sur toutes les plateformes.</b> La PWA marche dans le navigateur et hors-ligne après la première visite. Pour le 100 % local sur ordinateur, l'application de bureau (Electron, code source open source) embarque les modèles au choix : Qwen2.5-Coder 3B Q4 (≈2,1 Go, recommandé pour un PC modeste) ou 7B Q4 (≈4,7 Go), voix Piper/Kokoro/Chatterbox, et les connecteurs cloud Groq et Grok (clé de l'utilisateur).</div>
+    <div class="note"><b>100 % local, sans aucun serveur — et téléchargeable sur toutes les plateformes.</b> Tout tourne sur TA machine : tes données, tes clés, tes projets ne passent par aucun serveur Clipia. La PWA marche dans le navigateur et hors-ligne après la première visite. Pour le 100 % local sur ordinateur, l'application de bureau (Electron, code source open source) embarque les modèles au choix : Qwen2.5-Coder 3B Q4 (≈2,1 Go, recommandé pour un PC modeste) ou 7B Q4 (≈4,7 Go), voix Piper/Kokoro/Chatterbox, et les connecteurs cloud Groq et Grok (clé de l'utilisateur).</div>
     <div class="grid">
       <div class="card"><h3>🌐 PWA — toutes plateformes</h3><p class="role">Windows, Mac, Linux, Android, iPhone : ouvre cette page dans le navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Fonctionne ensuite en local, hors-ligne.</p></div>
       <div class="card"><h3>📦 Pack PWA complet (ZIP)</h3><p class="role">Tous les fichiers de cette application, à décompresser et ouvrir en local ou à héberger où tu veux.</p><p><a href="ultra-agent-pwa.zip" download>⬇ Télécharger ultra-agent-pwa.zip</a></p></div>
@@ -115,6 +116,19 @@ a{color:var(--acc)}
     </div>
     <div class="note"><b>Déjà connectables dans l'application de bureau :</b> modèles locaux Qwen2.5-Coder 3B Q4 (≈2,1 Go) et 7B Q4 (≈4,7 Go) au format GGUF servis par llama.cpp, modèles cloud Groq et Grok xAI (ta propre clé), voix Piper Siwis FR / Kokoro / Chatterbox — tous open source ou à ta clé, au choix à l'installation.</div>
     <div id="cxList"></div>
+    <h3 style="margin:20px 0 10px">Créer ton MCP</h3>
+    <div class="note">Crée tes propres serveurs <b>MCP</b> et connecte-les avec les <b>clés API des abonnements que tu as déjà</b> (tes services, tes clés, gardées sur ton appareil). L'Ultra Agent les utilisera dans ses missions.</div>
+    <div class="card" style="margin-bottom:14px">
+      <input class="search" id="mcpName" type="text" placeholder="Nom du MCP — ex. MCP de mon abonnement vidéo">
+      <input class="search" id="mcpUrl" type="text" placeholder="Adresse du serveur MCP — ex. http://localhost:9000 ou https://…">
+      <input class="search" id="mcpKey" type="password" placeholder="Ta clé API (elle reste sur ton appareil, seuls les 4 derniers caractères sont gardés en libellé)">
+      <button onclick="addMcp()" style="background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer">Créer le MCP</button>
+    </div>
+    <div id="mcpList"></div>
+    <h3 style="margin:20px 0 10px">Branche tes clés API par catégorie</h3>
+    <div class="note">Dans chaque catégorie, <b>tu as le choix</b> : les modèles <b>open source</b> (gratuits, en local) OU <b>tes abonnements que tu as déjà</b> — ChatGPT, Claude, ou tout autre modèle — via tes clés API / tes MCP. Objectif : une machine qui livre exactement ce qu'on lui demande.</div>
+    <div class="grid" id="catGrid"></div>
+    <div id="keyList" style="margin-top:14px"></div>
   </section>
   <section id="formules">
     <div class="note"><b>Trois formules, au projet concret.</b> Tu donnes un objectif à Super Clipia, elle délègue à toute son équipe et te livre un projet réel et terminé : une application, un site web, tout ce que tu veux. TVA non applicable, art. 293 B du CGI.</div>
@@ -175,6 +189,38 @@ window.addCx=()=>{
 };
 window.delCx=i=>{const l=connexions();l.splice(i,1);localStorage.setItem('uaConnexions',JSON.stringify(l));renderCx();};
 renderCx();
+const CATS=[
+["🖼️ Création d'images","Qwen Image et tout le reste : FLUX, Seedream, Nano Banana, GPT Image, SDXL / ComfyUI en local, et tout le catalogue ArtCraft Images (16 moteurs).",["Qwen","FLUX / Black Forest Labs","Replicate","fal.ai","OpenAI (GPT Image)","Mon service images"]],
+["🎬 Vidéo","Tout pour les vidéos : Kling, Veo, Seedance, Vidu, MiniMax via ArtCraft (25 moteurs), Wan 2.2 en local open source, services gratuits à crédits quotidiens.",["Kling","Runway","fal.ai","Replicate","Luma","OpenAI (Sora)","Mon service vidéo"]],
+["🎙️ Voix","Synthèse et clonage : Kokoro, Piper Siwis FR, Chatterbox en local open source, Seed Audio, et tes services de voix par clé API.",["ElevenLabs","ChatGPT (OpenAI voix)","Seed Audio","Mon service voix"]],
+["💻 Codage","Exactement pareil : Qwen2.5-Coder 3B / 7B en local GGUF (llama.cpp), Groq et Grok xAI par ta clé, modèles open source au choix.",["Groq","Grok xAI","Claude (Anthropic)","ChatGPT (OpenAI)","OpenRouter","Mon service code"]]
+];
+$('#catGrid').innerHTML=CATS.map((c,i)=>`<div class="card"><h3>${c[0]}</h3><p class="role">${c[1]}</p><select id="src${i}" class="search" style="margin-bottom:8px"><option>Open source (gratuit, en local)</option><option>Mon abonnement (ChatGPT, Claude, ou autre — ma clé API)</option></select><select id="svc${i}" class="search" style="margin-bottom:8px">${c[2].map(s=>`<option>${s}</option>`).join('')}</select><input class="search" id="key${i}" type="password" placeholder="Ta clé API (reste sur ton appareil)"><button onclick="addKey(${i})" style="background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:9px 16px;font-size:13px;cursor:pointer">Connecter la clé</button></div>`).join('');
+function keys(){try{return JSON.parse(localStorage.getItem('uaKeys')||'[]')}catch(e){return[]}}
+function renderKeys(){
+  const l=keys();
+  $('#keyList').innerHTML=l.length?l.map((k,i)=>`<div class="card" style="margin-bottom:10px"><h3>${k.cat} · ${k.service}</h3><p class="role">${k.source||'Abonnement'} — clé connectée (••••${k.last4}) le ${k.date} — gardée sur l'appareil, jamais affichée en entier.</p><button onclick="delKey(${i})" style="background:#2A2438;border:0;color:#F3EFFF;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer">Retirer</button></div>`).join(''):'';
+}
+window.addKey=i=>{
+  const v=$('#key'+i).value.trim();if(v.length<4){alert('Colle une clé API valide.');return;}
+  const l=keys();l.unshift({cat:CATS[i][0],service:$('#svc'+i).value,source:$('#src'+i).value,last4:v.slice(-4),date:new Date().toLocaleString('fr-FR')});
+  localStorage.setItem('uaKeys',JSON.stringify(l));$('#key'+i).value='';renderKeys();
+};
+window.delKey=i=>{const l=keys();l.splice(i,1);localStorage.setItem('uaKeys',JSON.stringify(l));renderKeys();};
+renderKeys();
+function mcps(){try{return JSON.parse(localStorage.getItem('uaMcps')||'[]')}catch(e){return[]}}
+function renderMcps(){
+  const l=mcps();
+  $('#mcpList').innerHTML=l.length?l.map((m,i)=>`<div class="card" style="margin-bottom:10px"><h3>MCP · ${m.name}</h3><p class="role">${m.url}${m.last4?' — clé ••••'+m.last4:''} — créé le ${m.date}, gardé sur l'appareil.</p><button onclick="delMcp(${i})" style="background:#2A2438;border:0;color:#F3EFFF;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer">Retirer</button></div>`).join(''):'';
+}
+window.addMcp=()=>{
+  const name=$('#mcpName').value.trim(),url=$('#mcpUrl').value.trim(),k=$('#mcpKey').value.trim();
+  if(!name||!url){alert('Donne un nom et une adresse à ton MCP.');return;}
+  const l=mcps();l.unshift({name,url,last4:k?k.slice(-4):'',date:new Date().toLocaleString('fr-FR')});
+  localStorage.setItem('uaMcps',JSON.stringify(l));$('#mcpName').value='';$('#mcpUrl').value='';$('#mcpKey').value='';renderMcps();
+};
+window.delMcp=i=>{const l=mcps();l.splice(i,1);localStorage.setItem('uaMcps',JSON.stringify(l));renderMcps();};
+renderMcps();
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').style.display='inline-block';});
 $('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').style.display='none';}};
