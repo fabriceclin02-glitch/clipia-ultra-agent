@@ -1,6 +1,6 @@
 # Super Clipia Ultra Agent — PWA
 
-Le panneau Super Clipia Ultra Agent en application web progressive (PWA), hébergée sur GitHub Pages : **28 agents, 83 outils**, et **ArtCraft complet** (62 modèles de création, 51 utilisables — catalogue repris de l'ancienne base Clipia X10, relevé du 23 novembre 2026).
+Le panneau Super Clipia Ultra Agent en application web progressive (PWA), hébergée sur GitHub Pages : **26 agents, 81 outils**, et **ArtCraft complet** (62 modèles de création, 51 utilisables — catalogue repris de l'ancienne base Clipia X10, relevé du 23 novembre 2026).
 
 ## Open Source
 
@@ -19,5 +19,5 @@ L'onglet **Connexions** de la PWA permet d'enregistrer serveurs **MCP**, **modè
 ## Contenu
 
 - `index.html` — le panneau (Équipe, ArtCraft, Missions, Nouveaux avatars X10, Téléchargements, Connexions)
-- `data.js` — les données vérifiées : 28 agents et leurs outils, catalogue ArtCraft des 62 modèles
+- `data.js` — les données vérifiées : 26 agents et leurs outils, catalogue ArtCraft des 62 modèles
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` — l'installation PWA et le hors-ligne
