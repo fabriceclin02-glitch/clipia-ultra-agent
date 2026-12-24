@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Clipia Ultra Agent</title>
+<meta name="description" content="Le panneau Super Clipia Ultra Agent : 28 agents, 83 outils, et ArtCraft complet — 62 modèles de création.">
+<meta name="theme-color" content="#0B0714">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0B0714;--panel:#17102A;--panel2:#1F1740;--txt:#F3EFFF;--mut:#B9AEE0;--acc:#22D3EE;--vio:#7C3AED;--ok:#34D399;--off:#8A84A6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,#2A1650 0%,var(--bg) 55%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{padding:22px 18px 10px;text-align:center}
+header img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 34px rgba(124,58,237,.55)}
+h1{font-size:26px;margin-top:10px;background:linear-gradient(90deg,#22D3EE,#C26BFF,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px}
+.stat{background:var(--panel);border:1px solid #2C2152;border-radius:14px;padding:10px 16px;text-align:center;min-width:104px}
+.stat b{display:block;font-size:22px;color:var(--acc)}
+.stat span{font-size:12px;color:var(--mut)}
+nav{display:flex;gap:8px;justify-content:center;padding:4px 12px 14px;flex-wrap:wrap}
+nav button{background:var(--panel2);color:var(--txt);border:1px solid #342763;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
+nav button.on{background:linear-gradient(90deg,var(--vio),#C26BFF);border-color:transparent}
+main{max-width:1080px;margin:0 auto;padding:0 14px 40px}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid #2C2152;border-radius:16px;padding:14px}
+.card h3{font-size:16px;display:flex;align-items:center;gap:10px}
+.ava{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+.role{color:var(--mut);font-size:13px;margin:6px 0 8px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#123B2C;color:var(--ok)}
+.badge.busy{background:#3A2E10;color:#FACC15}
+.tools{list-style:none;margin-top:8px}
+.tools li{font-size:12.5px;color:var(--mut);padding:3px 0;border-top:1px dashed #2C2152}
+.fam{font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #342763;background:var(--panel);color:var(--txt);font-size:15px;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{background:var(--panel2);border:1px solid #342763;color:var(--txt);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chips button.on{background:linear-gradient(90deg,var(--vio),#C26BFF)}
+.model{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.model .st{font-size:11px;padding:2px 8px;border-radius:999px;background:#123B2C;color:var(--ok);white-space:nowrap}
+.model .st.off{background:#2A2438;color:var(--off)}
+.model button{background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer}
+.model button:disabled{background:#2A2438;color:var(--off);cursor:not-allowed}
+.note{background:var(--panel);border:1px solid #2C2152;border-radius:14px;padding:14px;color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:14px}
+.note b{color:var(--txt)}
+#missions .card{margin-bottom:10px}
+footer{text-align:center;color:var(--off);font-size:12px;padding:0 16px 30px;line-height:1.6}
+#installBtn{display:none;margin:14px auto 0;background:linear-gradient(90deg,#0891B2,#7C3AED);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon-512.png" alt="Super Clipia Ultra Agent">
+  <h1>Super Clipia Ultra Agent</h1>
+  <p class="sub">Le plus gros cerveau de Clipia, avec toute son équipe — et ArtCraft complet.</p>
+  <button id="installBtn">📲 Installer l'application</button>
+  <div class="stats">
+    <div class="stat"><b>28</b><span>agents</span></div>
+    <div class="stat"><b>83</b><span>outils embarqués</span></div>
+    <div class="stat"><b>62</b><span>modèles ArtCraft</span></div>
+    <div class="stat"><b>51</b><span>utilisables aujourd'hui</span></div>
+  </div>
+</header>
+<nav>
+  <button data-tab="agents" class="on">Équipe</button>
+  <button data-tab="artcraft">ArtCraft</button>
+  <button data-tab="missions">Missions ArtCraft</button>
+  <button data-tab="avatars">Nouveaux avatars X10</button>
+  <button data-tab="telechargements">Téléchargements</button>
+  <button data-tab="connexions">Connexions</button>
+</nav>
+<main>
+  <section id="agents" class="on"><div class="grid" id="agentGrid"></div></section>
+  <section id="artcraft">
+    <div class="note"><b>ArtCraft — l'IDE des artistes</b>, repris en entier de l'ancienne base Clipia X10 : composer en 2D, mettre en scène en 3D, et choisir le moteur derrière chaque image. Catalogue relevé le 23 novembre 2026 : <b>62 modèles référencés, 51 utilisables</b> (11 désactivés chez leur fournisseur, non lançables). Deux modes : <b>le catalogue à la voix</b> (tu dis ce que tu veux, Clipia choisit le moteur et lance la production) et le <b>passage de relais</b> (si ArtCraft est installé sur ta machine, il s'ouvre sur le projet en cours). Plus l'<b>image vers 3D</b> : une photo devient un maillage, un décor devient un monde navigable. ArtCraft est un logiciel libre de l'équipe storytold (licence MIT ou Apache 2.0) — <a href="https://github.com/storytold/artcraft" target="_blank" rel="noopener">dépôt officiel</a>.</div>
+    <input class="search" id="acSearch" type="search" placeholder="Rechercher un modèle… (ex. Kling, Hunyuan, Suno)">
+    <div class="chips" id="acChips"></div>
+    <div class="grid" id="acGrid"></div>
+  </section>
+  <section id="missions">
+    <div class="note">Les missions ArtCraft que tu lances depuis le catalogue sont gardées ici, sur ton appareil. L'exécution réelle passe par Muse, comme pour tous les agents du panneau.</div>
+    <div id="missionList"></div>
+  </section>
+  <section id="telechargements">
+    <div class="note"><b>Fonctionnement en local, sur toutes les plateformes.</b> La PWA marche dans le navigateur et hors-ligne après la première visite. Pour le 100 % local sur ordinateur, l'application de bureau (Electron, code source open source) embarque les modèles au choix : Qwen2.5-Coder 3B Q4 (≈2,1 Go, recommandé pour un PC modeste) ou 7B Q4 (≈4,7 Go), voix Piper/Kokoro/Chatterbox, et les connecteurs cloud Groq et Grok (clé de l'utilisateur).</div>
+    <div class="grid">
+      <div class="card"><h3>🌐 PWA — toutes plateformes</h3><p class="role">Windows, Mac, Linux, Android, iPhone : ouvre cette page dans le navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Fonctionne ensuite en local, hors-ligne.</p></div>
+      <div class="card"><h3>📦 Pack PWA complet (ZIP)</h3><p class="role">Tous les fichiers de cette application, à décompresser et ouvrir en local ou à héberger où tu veux.</p><p><a href="ultra-agent-pwa.zip" download>⬇ Télécharger ultra-agent-pwa.zip</a></p></div>
+      <div class="card"><h3>🪟 Windows</h3><p class="role">Application de bureau Electron : télécharge le pack bureau, décompresse, double-clique <b>build-windows.bat</b> — il produit l'installateur .exe (NSIS) avec l'assistant d'installation en 6 étapes et le choix des modèles. La compilation se fait sous Windows.</p><p><a href="ultra-agent-desktop.zip" download>⬇ Télécharger ultra-agent-desktop.zip</a></p></div>
+      <div class="card"><h3>🍎 Mac &amp; 🐧 Linux</h3><p class="role">Même pack bureau (Electron, multi-plateforme) : le code source complet, prêt à empaqueter pour macOS et Linux (electron-builder). En attendant un installeur signé, la PWA ci-dessus fonctionne immédiatement sur ces systèmes.</p><p><a href="ultra-agent-desktop.zip" download>⬇ Télécharger ultra-agent-desktop.zip</a></p></div>
+      <div class="card"><h3>🤖 Android</h3><p class="role">Ouvre cette page dans Chrome → menu ⋮ → « Installer l'application ». L'Ultra Agent devient une vraie icône sur l'écran d'accueil, plein écran, hors-ligne.</p></div>
+      <div class="card"><h3>📱 iPhone / iPad</h3><p class="role">Ouvre cette page dans Safari → Partager → « Sur l'écran d'accueil ». Même résultat : icône, plein écran, fonctionnement local.</p></div>
+      <div class="card"><h3>🔓 Open Source</h3><p class="role">Tout ce panneau et l'application de bureau sont open source, licence MIT : code lisible, modifiable et redistribuable. Fichiers <b>LICENSE</b> et <b>README.md</b> à la racine du dépôt GitHub.</p></div>
+    </div>
+  </section>
+  <section id="connexions">
+    <div class="note"><b>Connecte tout ce que tu veux : MCP, modèles, extensions.</b> Enregistre ici tes serveurs MCP, tes modèles (locaux GGUF ou cloud) et tes extensions : ils sont gardés sur ton appareil et réutilisés par l'Ultra Agent. L'activation réelle d'une connexion passe par Muse, comme pour tous les agents du panneau — aucune clé n'est affichée ni envoyée par cette page.</div>
+    <div class="card" style="margin-bottom:14px">
+      <h3>Ajouter une connexion</h3>
+      <p class="role">Type, nom et adresse (URL du serveur MCP, endpoint du modèle, ou page de l'extension).</p>
+      <input class="search" id="cxName" type="text" placeholder="Nom — ex. Mon serveur MCP fichiers">
+      <input class="search" id="cxUrl" type="text" placeholder="Adresse — ex. http://localhost:8080 ou https://…">
+      <div class="chips" id="cxTypes">
+        <button data-t="MCP" class="on">Serveur MCP</button>
+        <button data-t="Modèle">Modèle</button>
+        <button data-t="Extension">Extension</button>
+      </div>
+      <button onclick="addCx()" style="background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer">Connecter</button>
+    </div>
+    <div class="note"><b>Déjà connectables dans l'application de bureau :</b> modèles locaux Qwen2.5-Coder 3B Q4 (≈2,1 Go) et 7B Q4 (≈4,7 Go) au format GGUF servis par llama.cpp, modèles cloud Groq et Grok xAI (ta propre clé), voix Piper Siwis FR / Kokoro / Chatterbox — tous open source ou à ta clé, au choix à l'installation.</div>
+    <div id="cxList"></div>
+  </section>
+  <section id="avatars">
+    <div class="note"><b>Nouveaux avatars — la Clipia X10 nouvelle.</b> Cet emplacement est prêt : les nouveaux avatars seront créés par Fab et viendront se brancher ici, sur les personnages du Studio Création. Pour l'instant : aucun avatar créé — état affiché honnêtement, rien d'inventé.</div>
+    <div class="grid"><div class="card"><h3>Emplacement avatar X10</h3><p class="role">En attente de création par Fab.</p></div></div>
+  </section>
+</main>
+<footer>Super Clipia Ultra Agent — Clipia Studio<br>Version PWA hébergée sur GitHub Pages · Les données du panneau (agents, outils, catalogue ArtCraft) sont celles vérifiées le 24 décembre 2026.</footer>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('main section').forEach(x=>x.classList.remove('on'));$('#'+b.dataset.tab).classList.add('on');
+});
+$('#agentGrid').innerHTML=window.AGENTS.map(a=>`<div class="card"><h3><span class="ava" style="background:linear-gradient(135deg,${a[4]})">${a[3]}</span>${a[0]}</h3><p class="role">${a[1]}</p><span class="fam">${a[2]}</span> · <span class="badge ${a[5]==='en_cours'?'busy':''}">${a[5]==='en_cours'?'En cours':'Prêt'}</span><ul class="tools">${a[6].map(t=>`<li>▸ ${t}</li>`).join('')}</ul></div>`).join('');
+let fam='toutes';
+const chips=[['toutes','Toutes'],...Object.entries(window.ARTCRAFT_FAMILIES)];
+$('#acChips').innerHTML=chips.map(c=>`<button data-f="${c[0]}" class="${c[0]==='toutes'?'on':''}">${c[1]}</button>`).join('');
+document.querySelectorAll('#acChips button').forEach(b=>b.onclick=()=>{fam=b.dataset.f;document.querySelectorAll('#acChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderAC();});
+$('#acSearch').oninput=renderAC;
+function missions(){try{return JSON.parse(localStorage.getItem('acMissions')||'[]')}catch(e){return[]}}
+function renderMissions(){
+  const m=missions();
+  $('#missionList').innerHTML=m.length?m.map(x=>`<div class="card"><h3>ArtCraft · ${x.model}</h3><p class="role">${window.ARTCRAFT_FAMILIES[x.family]} — créée le ${x.date} · Statut : à faire (exécution par Muse)</p></div>`).join(''):'<div class="note">Aucune mission ArtCraft pour le moment. Lance-en une depuis le catalogue.</div>';
+}
+function renderAC(){
+  const q=($('#acSearch').value||'').toLowerCase();
+  const list=window.ARTCRAFT.filter(m=>(fam==='toutes'||m[1]===fam)&&m[0].toLowerCase().includes(q));
+  $('#acGrid').innerHTML=list.map(m=>`<div class="card model"><div><h3 style="font-size:15px">${m[0]}</h3><span class="fam">${window.ARTCRAFT_FAMILIES[m[1]]}</span></div><span style="display:flex;gap:8px;align-items:center"><span class="st ${m[2]?'':'off'}">${m[2]?'Utilisable':'Désactivé'}</span>${m[2]?`<button onclick="launchAC('${m[0].replace(/'/g,"\\'")}','${m[1]}')">Créer la mission</button>`:`<button disabled>Non lançable</button>`}</span></div>`).join('')||'<div class="note">Aucun modèle ne correspond.</div>';
+}
+window.launchAC=(name,family)=>{
+  const m=missions();m.unshift({model:name,family,date:new Date().toLocaleString('fr-FR')});
+  localStorage.setItem('acMissions',JSON.stringify(m));renderMissions();
+  document.querySelector('nav button[data-tab="missions"]').click();
+};
+renderAC();renderMissions();
+let cxType='MCP';
+document.querySelectorAll('#cxTypes button').forEach(b=>b.onclick=()=>{cxType=b.dataset.t;document.querySelectorAll('#cxTypes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+function connexions(){try{return JSON.parse(localStorage.getItem('uaConnexions')||'[]')}catch(e){return[]}}
+function renderCx(){
+  const l=connexions();
+  $('#cxList').innerHTML=l.length?l.map((c,i)=>`<div class="card" style="margin-bottom:10px"><h3>${c.type} · ${c.name}</h3><p class="role">${c.url} — enregistré le ${c.date} · Activation réelle via Muse</p><button onclick="delCx(${i})" style="background:#2A2438;border:0;color:#F3EFFF;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer">Retirer</button></div>`).join(''):'<div class="note">Aucune connexion enregistrée pour le moment.</div>';
+}
+window.addCx=()=>{
+  const name=$('#cxName').value.trim(),url=$('#cxUrl').value.trim();
+  if(!name||!url){alert('Donne un nom et une adresse à la connexion.');return;}
+  const l=connexions();l.unshift({type:cxType,name,url,date:new Date().toLocaleString('fr-FR')});
+  localStorage.setItem('uaConnexions',JSON.stringify(l));$('#cxName').value='';$('#cxUrl').value='';renderCx();
+};
+window.delCx=i=>{const l=connexions();l.splice(i,1);localStorage.setItem('uaConnexions',JSON.stringify(l));renderCx();};
+renderCx();
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').style.display='inline-block';});
+$('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').style.display='none';}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
