@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Super Clipia Ultra Agent</title>
-<meta name="description" content="Le panneau Super Clipia Ultra Agent : 28 agents, 83 outils, et ArtCraft complet — 62 modèles de création.">
+<meta name="description" content="Le panneau Super Clipia Ultra Agent : 26 agents, 81 outils, et ArtCraft complet — 62 modèles de création.">
 <meta name="theme-color" content="#0B0714">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -32,6 +32,17 @@ section{display:none}section.on{display:block}
 .ava{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex:none}
 .role{color:var(--mut);font-size:13px;margin:6px 0 8px}
 .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#123B2C;color:var(--ok)}
+  .hero{position:relative;max-width:560px;margin:22px auto 4px;height:300px}
+  .heroCore{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:30px;box-shadow:0 0 44px #7C3AED88;z-index:2}
+  .ring{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed #7C3AED66}
+  .r1{width:225px;height:225px;animation:spin 24s linear infinite}
+  .r2{width:288px;height:288px;border-color:#22D3EE44;animation:spin 40s linear infinite reverse}
+  @keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .chip{position:absolute;background:#171233;border:1px solid #2A2350;border-radius:999px;padding:5px 11px;font-size:12px;animation:bob 3.2s ease-in-out infinite;z-index:3}
+  .c1{left:2%;top:14%}.c2{right:2%;top:10%;animation-delay:.5s}.c3{left:5%;bottom:26%;animation-delay:1s}
+  .c4{right:5%;bottom:30%;animation-delay:1.4s}.c5{left:38%;top:-4px;animation-delay:.8s}.c6{right:34%;bottom:14%;animation-delay:1.8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .heroTxt{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:13px}
 .badge.busy{background:#3A2E10;color:#FACC15}
 .tools{list-style:none;margin-top:8px}
 .tools li{font-size:12.5px;color:var(--mut);padding:3px 0;border-top:1px dashed #2C2152}
@@ -55,15 +66,24 @@ a{color:var(--acc)}
 </head>
 <body>
 <header>
+  <img src="presentation.webp" alt="Super Clipia et son équipe — image de présentation validée par Fab" style="width:100%;max-width:880px;border-radius:18px;border:1px solid #2A2350;box-shadow:0 10px 44px #7C3AED44;margin-bottom:18px">
   <img src="icon-512.png" alt="Super Clipia Ultra Agent">
   <h1>Super Clipia Ultra Agent</h1>
   <p class="sub">Le plus gros cerveau de Clipia, avec toute son équipe — et ArtCraft complet.</p>
   <p class="sub" style="font-size:15px;color:var(--txt)">Pensé pour les <b>entrepreneurs</b> et les <b>créateurs de nouvelles entreprises</b> — ceux qui ont des idées précises sur ce qu'ils veulent vendre. Tu apportes l'idée, Super Clipia et son équipe la transforment en projet concret, livré.</p>
-  <p class="sub" style="margin-top:8px"><span class="badge">100 % LOCAL — AUCUN SERVEUR</span> · <span class="badge">TÉLÉCHARGEABLE SUR TOUTES LES PLATEFORMES</span> · <span class="badge">OPEN SOURCE — MIT</span></p>
+  <p class="sub" style="font-size:15px;color:var(--txt);border:1px solid #7C3AED;border-radius:14px;padding:12px 16px;background:#171233">« Vous avez une idée ? Vous êtes seul ? Vous avez besoin de personnes qui travaillent pour vous mais vous ne pouvez pas les payer. Alors ici, vous seul, vous pouvez réellement créer une véritable entreprise avec vos employés complètement gratuits qui travaillent pour vous sept jours sur sept et vingt-quatre heures sur vingt-quatre, que vous pouvez interroger à n'importe quel moment pour leur donner de nouvelles tâches et faire votre véritable entreprise. »</p>
+  <p class="sub" style="margin-top:8px"><span class="badge">100 % LOCAL — AUCUN SERVEUR</span> · <span class="badge">TÉLÉCHARGEABLE SUR TOUTES LES PLATEFORMES</span> · <span class="badge">OPEN SOURCE — MIT</span> · <span class="badge">NAVIGATEUR INTÉGRÉ</span></p>
+  <div class="hero" aria-label="Super Clipia et son équipe">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <img class="heroCore" src="icon-512.png" alt="Super Clipia">
+    <span class="chip c1">Dev 💻</span><span class="chip c2">Radev 💻</span><span class="chip c3">Coder ⏳</span>
+    <span class="chip c4">Raf 💻</span><span class="chip c5">Fiverr ⏳</span><span class="chip c6">Mila 💻</span>
+    <p class="heroTxt"><b>Super Clipia</b> au centre, ses agents au travail autour d'elle.<br><span style="color:var(--mut)">💻 = en cours · ⏳ = en attente, bras croisés</span></p>
+  </div>
   <button id="installBtn">📲 Installer l'application</button>
   <div class="stats">
-    <div class="stat"><b>28</b><span>agents</span></div>
-    <div class="stat"><b>83</b><span>outils embarqués</span></div>
+    <div class="stat"><b>26</b><span>agents</span></div>
+    <div class="stat"><b>81</b><span>outils embarqués</span></div>
     <div class="stat"><b>62</b><span>modèles ArtCraft</span></div>
     <div class="stat"><b>51</b><span>utilisables aujourd'hui</span></div>
   </div>
@@ -78,9 +98,24 @@ a{color:var(--acc)}
   <button data-tab="formules">Formules</button>
 </nav>
 <main>
-  <section id="agents" class="on"><div class="grid" id="agentGrid"></div></section>
+  <section id="agents" class="on">
+    <div class="note"><b>Ça fonctionne comme une véritable entreprise.</b> Pas un gadget : une équipe complète qui couvre tous les métiers d'une société, 7 j/7 et 24 h/24.</div>
+    <div class="grid" style="margin-bottom:16px">
+      <div class="card"><h3>🧾 Comptabilité</h3><p class="role">Suivi, chiffres et analyse de ton activité — Analyste veille et rend les comptes lisibles.</p></div>
+      <div class="card"><h3>🎯 Prospection</h3><p class="role">Trouver des clients et les contacter — Diffusion, Courrier et Rénov cherchent, écrivent et relancent.</p></div>
+      <div class="card"><h3>🖼️ Génération d'images</h3><p class="role">Visuels, logos, designs produits — Radev prête ses 62 modèles à toute l'équipe.</p></div>
+      <div class="card"><h3>🎬 Génération de vidéos</h3><p class="role">Clips, montages, voix et synchronisation labiale — Radev, Montage et LipSync produisent.</p></div>
+      <div class="card"><h3>📣 Création de pubs</h3><p class="role">Publicités et contenus pour tes réseaux — Canva et Diffusion créent et publient.</p></div>
+      <div class="card"><h3>🛒 Vente en ligne</h3><p class="role">Tes boutiques pilotées — Fiverr et Etsy gèrent offres, messages et commandes.</p></div>
+      <div class="card"><h3>✉️ Secrétariat & mails</h3><p class="role">Courrier trié, répondu, sans arnaques — Sofia, Mila et Courrier tiennent le bureau.</p></div>
+      <div class="card"><h3>💻 Développement</h3><p class="role">Sites, applications et outils sur mesure — Dev, Codeur et RAF construisent et livrent.</p></div>
+      <div class="card"><h3>🤝 Service client</h3><p class="role">Des réponses humaines à toute heure — Mila et Mon Compagnon écoutent et répondent.</p></div>
+      <div class="card"><h3>🌐 Son propre navigateur</h3><p class="role">L'Ultra Agent a <b>son propre navigateur intégré</b> : il navigue sur le web pour tes missions — chercher, comparer, vérifier, remplir, publier — sans que tu aies à le faire à sa place. Avec son navigateur, il peut aussi <b>s'inscrire sur toutes les plateformes</b> — vidéo, chat, modèles en ligne, et cetera — <b>avec sa propre adresse mail</b> : il se crée ses accès tout seul, comme un membre de l'équipe.<br><br><b>Son mécanisme : les crédits gratuits, rassemblés.</b> Il génère son propre mot de passe, s'inscrit avec sa propre adresse mail et utilise les <b>crédits gratuits</b> de chaque plateforme, en plus des outils open source. Pour générer une image, par exemple : il va sur ChatGPT et crée le nombre d'images autorisé ; une fois ChatGPT limité, il passe sur Claude ; puis sur Qwen ; puis sur DeepSeek — et ainsi de suite, sur tous les modèles possibles. Dix crédits ici, dix là : dans une journée, <b>une centaine de crédits sans jamais dépenser d'argent</b>, pour livrer un résultat vraiment exceptionnel au client.<br><br><b>Et il cherche sans arrêt de nouveaux outils.</b> L'Ultra Agent recherche <b>dans le monde entier</b> tous les outils gratuits — génération de vidéo, génération de musique, génération d'e-books, et tout le reste. Il a le droit de <b>s'inscrire partout et d'essayer</b> : chaque nouvel outil découvert et testé vient alimenter son stock de crédits gratuits rassemblés. <b>Et ça ne le retarde pas</b> : cette recherche, il la donne <b>en mission parallèle à tous ses agents</b>, qui lui rapportent les résultats — lui, il continue ses projets pendant ce temps.</p></div>
+    </div>
+    <div class="grid" id="agentGrid"></div>
+  </section>
   <section id="artcraft">
-    <div class="note"><b>ArtCraft — l'IDE des artistes</b>, repris en entier de l'ancienne base Clipia X10 : composer en 2D, mettre en scène en 3D, et choisir le moteur derrière chaque image. Catalogue relevé le 23 novembre 2026 : <b>62 modèles référencés, 51 utilisables</b> (11 désactivés chez leur fournisseur, non lançables). Deux modes : <b>le catalogue à la voix</b> (tu dis ce que tu veux, Clipia choisit le moteur et lance la production) et le <b>passage de relais</b> (si ArtCraft est installé sur ta machine, il s'ouvre sur le projet en cours). Plus l'<b>image vers 3D</b> : une photo devient un maillage, un décor devient un monde navigable. ArtCraft est un logiciel libre de l'équipe storytold (licence MIT ou Apache 2.0) — <a href="https://github.com/storytold/artcraft" target="_blank" rel="noopener">dépôt officiel</a>.</div>
+    <div class="note"><b>Pourquoi Radev ?</b> C'est lui qui détient le plus de modèles de toute l'équipe — les 62 modèles d'ArtCraft — et surtout : <b>il peut donner ses capacités à tous les autres agents</b>. Quand un agent a besoin d'un moteur image, vidéo, 3D ou monde, c'est Radev qui le lui prête : chaque agent travaille donc avec toute la puissance du catalogue, sans que le catalogue soit enfermé chez un seul agent. C'est pour ça que Radev remplace l'agent ArtCraft : le catalogue vit chez l'agent qui sait le partager.<br><br><b>ArtCraft — l'IDE des artistes</b>, repris en entier de l'ancienne base Clipia X10 : composer en 2D, mettre en scène en 3D, et choisir le moteur derrière chaque image. Catalogue relevé le 23 novembre 2026 : <b>62 modèles référencés, 51 utilisables</b> (11 désactivés chez leur fournisseur, non lançables). Deux modes : <b>le catalogue à la voix</b> (tu dis ce que tu veux, Clipia choisit le moteur et lance la production) et le <b>passage de relais</b> (si ArtCraft est installé sur ta machine, il s'ouvre sur le projet en cours). Plus l'<b>image vers 3D</b> : une photo devient un maillage, un décor devient un monde navigable. ArtCraft est un logiciel libre de l'équipe storytold (licence MIT ou Apache 2.0) — <a href="https://github.com/storytold/artcraft" target="_blank" rel="noopener">dépôt officiel</a>.</div>
     <input class="search" id="acSearch" type="search" placeholder="Rechercher un modèle… (ex. Kling, Hunyuan, Suno)">
     <div class="chips" id="acChips"></div>
     <div class="grid" id="acGrid"></div>
@@ -134,7 +169,7 @@ a{color:var(--acc)}
   <section id="formules">
     <div class="note"><b>Pour les entrepreneurs et les créateurs d'entreprise qui savent ce qu'ils veulent vendre.</b> Tu as l'idée précise — un produit, un service, une boutique — Super Clipia la réalise : site, application, contenus, outils. <b>Trois formules, au projet concret — et tout est écrit noir sur blanc : tu sais exactement ce que tu payes.</b> Tu donnes un objectif à Super Clipia, elle délègue à toute son équipe et te livre un projet réel et terminé. TVA non applicable, art. 293 B du CGI.<br><br><b>Un « projet concret », c'est quoi exactement ?</b> Un livrable terminé et utilisable : un site web complet, une application, un pack de contenus (visuels, vidéos, textes) ou un outil sur mesure — dans le périmètre défini ensemble au départ. Les projets se font <b>un par un</b> : le suivant démarre quand le précédent est livré. Délai indicatif : <b>7 jours ouvrés par projet</b>. Une refonte complète d'un projet existant compte comme un nouveau projet.</div>
     <div class="grid">
-      <div class="card"><span class="fam">Formule 1 projet</span><h3 style="font-size:28px;margin:8px 0">9,90 €<span style="font-size:14px;color:var(--mut)"> /mois</span></h3><p class="role"><b>1 projet concret</b> par mois, mené de bout en bout par Super Clipia et ses agents : tu demandes, l'équipe construit, tu reçois le projet terminé.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Panneau Ultra Agent complet (28 agents, 83 outils)</li><li>▸ ArtCraft complet — 62 modèles</li><li>▸ 1 projet concret / mois, livré terminé</li><li>▸ Production en open source ou avec tes propres abonnements (tes clés API)</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Les projets supplémentaires (voir formules au-dessus)</li><li>▸ Ton nom de domaine personnalisé et tes abonnements externes (ChatGPT, Claude…) : ils restent à ta charge, avec tes clés</li><li>▸ Aucun coût caché : rien d'autre n'est prélevé</li></ul></div>
+      <div class="card"><span class="fam">Formule 1 projet</span><h3 style="font-size:28px;margin:8px 0">9,90 €<span style="font-size:14px;color:var(--mut)"> /mois</span></h3><p class="role"><b>1 projet concret</b> par mois, mené de bout en bout par Super Clipia et ses agents : tu demandes, l'équipe construit, tu reçois le projet terminé.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Panneau Ultra Agent complet (26 agents, 81 outils)</li><li>▸ ArtCraft complet — 62 modèles</li><li>▸ 1 projet concret / mois, livré terminé</li><li>▸ Production en open source ou avec tes propres abonnements (tes clés API)</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Les projets supplémentaires (voir formules au-dessus)</li><li>▸ Ton nom de domaine personnalisé et tes abonnements externes (ChatGPT, Claude…) : ils restent à ta charge, avec tes clés</li><li>▸ Aucun coût caché : rien d'autre n'est prélevé</li></ul></div>
       <div class="card" style="border-color:#7C3AED"><span class="fam">Formule 3 projets ⭐</span><h3 style="font-size:28px;margin:8px 0">19,90 €<span style="font-size:14px;color:var(--mut)"> /mois</span></h3><p class="role"><b>3 projets concrets</b> par mois — une application, un site web, tout ce que tu veux. La formule pour avancer sur plusieurs fronts en même temps.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Tout la formule 1 projet</li><li>▸ Connexions libres : MCP, modèles, extensions</li><li>▸ 3 projets concrets / mois, un par un, chacun livré terminé</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Au-delà de 3 projets dans le mois (voir Ultimate)</li><li>▸ Ton nom de domaine et tes abonnements externes : à ta charge, avec tes clés</li></ul></div>
       <div class="card"><span class="fam">Version Ultimate</span><h3 style="font-size:28px;margin:8px 0">100 €</h3><p class="role"><b>Ce que couvrent tes 100 €, noir sur blanc : 10 projets concrets par mois — pas « illimités ».</b> Super Clipia et toute son équipe enchaînent tes projets, un projet à la fois, chacun mené jusqu'à la livraison.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Tout la formule 3 projets</li><li>▸ 10 projets concrets / mois (un projet à la fois, délai indicatif 7 jours ouvrés par projet)</li><li>▸ Priorité sur toutes les missions</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Au-delà de 10 projets dans le mois : ils basculent sur le mois suivant, rien n'est facturé en plus sans ton accord</li><li>▸ Ton nom de domaine et tes abonnements externes : à ta charge, avec tes clés</li></ul></div>
     </div>
