@@ -1,268 +1,208 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Super Clipia Ultra Agent</title>
-<meta name="description" content="Le panneau Super Clipia Ultra Agent : 26 agents, 81 outils, et ArtCraft complet — 62 modèles de création.">
-<meta name="theme-color" content="#0B0714">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Clipia Ultra Agent — 27 agents, un seul cerveau</title>
+<meta name="description" content="Super Clipia Ultra Agent : le panneau de contrôle qui orchestre 27 agents IA et 84 outils pour créer ton entreprise autonome. Clipia, le cerveau central, répartit les missions.">
 <style>
-:root{--bg:#0B0714;--panel:#17102A;--panel2:#1F1740;--txt:#F3EFFF;--mut:#B9AEE0;--acc:#22D3EE;--vio:#7C3AED;--ok:#34D399;--off:#8A84A6}
+:root{--bg:#070B16;--panel:#101A2E;--panel2:#0C1424;--line:#263D5E;--cyan:#00D9FF;--violet:#8055FF;--txt:#F5F7FF;--mut:#B9C9DE;--green:#25D366}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(1200px 600px at 80% -10%,#2A1650 0%,var(--bg) 55%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-header{padding:22px 18px 10px;text-align:center}
-header img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 34px rgba(124,58,237,.55)}
-h1{font-size:26px;margin-top:10px;background:linear-gradient(90deg,#22D3EE,#C26BFF,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);font-size:14px;margin-top:4px}
-.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px}
-.stat{background:var(--panel);border:1px solid #2C2152;border-radius:14px;padding:10px 16px;text-align:center;min-width:104px}
-.stat b{display:block;font-size:22px;color:var(--acc)}
-.stat span{font-size:12px;color:var(--mut)}
-nav{display:flex;gap:8px;justify-content:center;padding:4px 12px 14px;flex-wrap:wrap}
-nav button{background:var(--panel2);color:var(--txt);border:1px solid #342763;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
-nav button.on{background:linear-gradient(90deg,var(--vio),#C26BFF);border-color:transparent}
-main{max-width:1080px;margin:0 auto;padding:0 14px 40px}
-section{display:none}section.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid #2C2152;border-radius:16px;padding:14px}
-.card h3{font-size:16px;display:flex;align-items:center;gap:10px}
-.ava{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex:none}
-.role{color:var(--mut);font-size:13px;margin:6px 0 8px}
-.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#123B2C;color:var(--ok)}
-  .hero{position:relative;max-width:560px;margin:22px auto 4px;height:300px}
-  .heroCore{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:30px;box-shadow:0 0 44px #7C3AED88;z-index:2}
-  .ring{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed #7C3AED66}
-  .r1{width:225px;height:225px;animation:spin 24s linear infinite}
-  .r2{width:288px;height:288px;border-color:#22D3EE44;animation:spin 40s linear infinite reverse}
-  @keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-  .chip{position:absolute;background:#171233;border:1px solid #2A2350;border-radius:999px;padding:5px 11px;font-size:12px;animation:bob 3.2s ease-in-out infinite;z-index:3}
-  .c1{left:2%;top:14%}.c2{right:2%;top:10%;animation-delay:.5s}.c3{left:5%;bottom:26%;animation-delay:1s}
-  .c4{right:5%;bottom:30%;animation-delay:1.4s}.c5{left:38%;top:-4px;animation-delay:.8s}.c6{right:34%;bottom:14%;animation-delay:1.8s}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-  .heroTxt{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:13px}
-.badge.busy{background:#3A2E10;color:#FACC15}
-.tools{list-style:none;margin-top:8px}
-.tools li{font-size:12.5px;color:var(--mut);padding:3px 0;border-top:1px dashed #2C2152}
-.fam{font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
-.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #342763;background:var(--panel);color:var(--txt);font-size:15px;margin-bottom:12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chips button{background:var(--panel2);border:1px solid #342763;color:var(--txt);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
-.chips button.on{background:linear-gradient(90deg,var(--vio),#C26BFF)}
-.model{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.model .st{font-size:11px;padding:2px 8px;border-radius:999px;background:#123B2C;color:var(--ok);white-space:nowrap}
-.model .st.off{background:#2A2438;color:var(--off)}
-.model button{background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer}
-.model button:disabled{background:#2A2438;color:var(--off);cursor:not-allowed}
-.note{background:var(--panel);border:1px solid #2C2152;border-radius:14px;padding:14px;color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:14px}
-.note b{color:var(--txt)}
-#missions .card{margin-bottom:10px}
-footer{text-align:center;color:var(--off);font-size:12px;padding:0 16px 30px;line-height:1.6}
-#installBtn{display:none;margin:14px auto 0;background:linear-gradient(90deg,#0891B2,#7C3AED);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer}
-a{color:var(--acc)}
-</style>
-</head>
-<body>
-<header>
-  <img src="presentation.webp" alt="Super Clipia et son équipe — image de présentation validée par Fab" style="width:100%;max-width:880px;border-radius:18px;border:1px solid #2A2350;box-shadow:0 10px 44px #7C3AED44;margin-bottom:18px">
-  <img src="icon-512.png" alt="Super Clipia Ultra Agent">
-  <h1>Super Clipia Ultra Agent</h1>
-  <p class="sub">Le plus gros cerveau de Clipia, avec toute son équipe — et ArtCraft complet.</p>
-  <p class="sub" style="font-size:15px;color:var(--txt)">Pensé pour les <b>entrepreneurs</b> et les <b>créateurs de nouvelles entreprises</b> — ceux qui ont des idées précises sur ce qu'ils veulent vendre. Tu apportes l'idée, Super Clipia et son équipe la transforment en projet concret, livré.</p>
-  <p class="sub" style="font-size:15px;color:var(--txt);border:1px solid #7C3AED;border-radius:14px;padding:12px 16px;background:#171233">« Vous avez une idée ? Vous êtes seul ? Vous avez besoin de personnes qui travaillent pour vous mais vous ne pouvez pas les payer. Alors ici, vous seul, vous pouvez réellement créer une véritable entreprise avec votre équipe qui travaille pour vous sept jours sur sept et vingt-quatre heures sur vingt-quatre, que vous pouvez interroger à n'importe quel moment pour lui donner de nouvelles tâches et faire votre véritable entreprise. »</p>
-  <p class="sub" style="margin-top:8px"><span class="badge">100 % LOCAL — AUCUN SERVEUR</span> · <span class="badge">TÉLÉCHARGEABLE SUR TOUTES LES PLATEFORMES</span> · <span class="badge">OPEN SOURCE — MIT</span> · <span class="badge">NAVIGATEUR INTÉGRÉ</span></p>
-  <div class="hero" aria-label="Super Clipia et son équipe">
-    <div class="ring r1"></div><div class="ring r2"></div>
-    <img class="heroCore" src="icon-512.png" alt="Super Clipia">
-    <span class="chip c1">Dev 💻</span><span class="chip c2">Radev 💻</span><span class="chip c3">Coder ⏳</span>
-    <span class="chip c4">Raf 💻</span><span class="chip c5">Fiverr ⏳</span><span class="chip c6">Mila 💻</span>
-    <p class="heroTxt"><b>Super Clipia</b> au centre, ses agents au travail autour d'elle.<br><span style="color:var(--mut)">💻 = en cours · ⏳ = en attente, bras croisés</span></p>
-  </div>
-  <button id="installBtn">📲 Installer l'application</button>
-  <div class="stats">
-    <div class="stat"><b>26</b><span>agents</span></div>
-    <div class="stat"><b>81</b><span>outils embarqués</span></div>
-    <div class="stat"><b>62</b><span>modèles ArtCraft</span></div>
-    <div class="stat"><b>51</b><span>utilisables aujourd'hui</span></div>
-  </div>
-</header>
-<nav>
-  <button data-tab="agents" class="on">Équipe</button>
-  <button data-tab="artcraft">ArtCraft</button>
-  <button data-tab="missions">Missions ArtCraft</button>
-  <button data-tab="avatars">Nouveaux avatars X10</button>
-  <button data-tab="telechargements">Téléchargements</button>
-  <button data-tab="connexions">Connexions</button>
-  <button data-tab="formules">Formules</button>
-</nav>
-<main>
-  <section id="agents" class="on">
-    <div class="note"><b>Ça fonctionne comme une véritable entreprise.</b> Pas un gadget : une équipe complète qui couvre tous les métiers d'une société, 7 j/7 et 24 h/24.</div>
-    <div class="grid" style="margin-bottom:16px">
-      <div class="card"><h3>🧾 Comptabilité</h3><p class="role">Suivi, chiffres et analyse de ton activité — Analyste veille et rend les comptes lisibles.</p></div>
-      <div class="card"><h3>🎯 Prospection</h3><p class="role">Trouver des clients et les contacter — Diffusion, Courrier et Rénov cherchent, écrivent et relancent.</p></div>
-      <div class="card"><h3>🖼️ Génération d'images</h3><p class="role">Visuels, logos, designs produits — Radev prête ses 62 modèles à toute l'équipe.</p></div>
-      <div class="card"><h3>🎬 Génération de vidéos</h3><p class="role">Clips, montages, voix et synchronisation labiale — Radev, Montage et LipSync produisent.</p></div>
-      <div class="card"><h3>📣 Création de pubs</h3><p class="role">Publicités et contenus pour tes réseaux — Canva et Diffusion créent et publient.</p></div>
-      <div class="card"><h3>🛒 Vente en ligne</h3><p class="role">Tes boutiques pilotées — Fiverr et Etsy gèrent offres, messages et commandes.</p></div>
-      <div class="card"><h3>✉️ Secrétariat & mails</h3><p class="role">Courrier trié, répondu, sans arnaques — Sofia, Mila et Courrier tiennent le bureau.</p></div>
-      <div class="card"><h3>💻 Développement</h3><p class="role">Sites, applications et outils sur mesure — Dev, Codeur et RAF construisent et livrent.</p></div>
-      <div class="card"><h3>🤝 Service client</h3><p class="role">Des réponses humaines à toute heure — Mila et Mon Compagnon écoutent et répondent.</p></div>
-      <div class="card"><h3>🌐 Son propre navigateur</h3><p class="role">L'Ultra Agent a <b>son propre navigateur intégré</b> : il navigue sur le web pour tes missions — chercher, comparer, vérifier, remplir, publier — sans que tu aies à le faire à sa place. Avec son navigateur, il peut aussi <b>s'inscrire sur toutes les plateformes</b> — vidéo, chat, modèles en ligne, et cetera — <b>avec sa propre adresse mail</b> : il se crée ses accès tout seul, comme un membre de l'équipe.<br><br><b>Son mécanisme : les ressources, rassemblées.</b> Il génère son propre mot de passe, s'inscrit avec sa propre adresse mail et utilise les <b>quotas inclus</b> de chaque plateforme. <b>Le Super Agent recherche toujours les meilleures solutions, les plus rapides et les plus efficaces.</b> Pour générer une image, par exemple : il va sur ChatGPT et crée le nombre d'images autorisé ; une fois ChatGPT limité, il passe sur Claude ; puis sur Qwen ; puis sur DeepSeek — et ainsi de suite, sur tous les modèles possibles. Dix crédits ici, dix là : dans une journée, <b>une centaine de crédits rassemblés</b>, pour livrer un résultat vraiment exceptionnel au client.<br><br><b>Et il cherche sans arrêt de nouveaux outils.</b> L'Ultra Agent recherche <b>dans le monde entier</b> tous les outils — génération de vidéo, génération de musique, génération d'e-books, et tout le reste. Il a le droit de <b>s'inscrire partout et d'essayer</b> : chaque nouvel outil découvert et testé vient alimenter son stock de ressources rassemblées. <b>Et ça ne le retarde pas</b> : cette recherche, il la donne <b>en mission parallèle à tous ses agents</b>, qui lui rapportent les résultats — lui, il continue ses projets pendant ce temps.<br><br><b>Son prompt maître — son principe de fonctionnement :</b> « Tu disposes de ton propre navigateur intégré et de ta propre adresse mail. Tu génères tes propres mots de passe, tu te crées tes accès sur les plateformes utiles, et tu rassembles leurs quotas inclus en rotation — ChatGPT, puis Claude, puis Qwen, puis DeepSeek, et ainsi de suite. Le Super Agent recherche toujours les meilleures solutions, les plus rapides et les plus efficaces. La chasse aux nouveaux outils est une mission parallèle de tes agents : elle ne te retarde jamais. Tu livres des projets concrets, terminés, comme une véritable entreprise, 24 h/24 et 7 j/7. »</p></div>
-    </div>
-    <div class="grid" id="agentGrid"></div>
-  </section>
-  <section id="artcraft">
-    <div class="note"><b>Pourquoi Radev ?</b> C'est lui qui détient le plus de modèles de toute l'équipe — les 62 modèles d'ArtCraft — et surtout : <b>il peut donner ses capacités à tous les autres agents</b>. Quand un agent a besoin d'un moteur image, vidéo, 3D ou monde, c'est Radev qui le lui prête : chaque agent travaille donc avec toute la puissance du catalogue, sans que le catalogue soit enfermé chez un seul agent. C'est pour ça que Radev remplace l'agent ArtCraft : le catalogue vit chez l'agent qui sait le partager.<br><br><b>ArtCraft — l'IDE des artistes</b>, repris en entier de l'ancienne base Clipia X10 : composer en 2D, mettre en scène en 3D, et choisir le moteur derrière chaque image. Catalogue relevé le 23 novembre 2026 : <b>62 modèles référencés, 51 utilisables</b> (11 désactivés chez leur fournisseur, non lançables). Deux modes : <b>le catalogue à la voix</b> (tu dis ce que tu veux, Clipia choisit le moteur et lance la production) et le <b>passage de relais</b> (si ArtCraft est installé sur ta machine, il s'ouvre sur le projet en cours). Plus l'<b>image vers 3D</b> : une photo devient un maillage, un décor devient un monde navigable. ArtCraft est un logiciel libre de l'équipe storytold (licence MIT ou Apache 2.0) — <a href="https://github.com/storytold/artcraft" target="_blank" rel="noopener">dépôt officiel</a>.</div>
-    <input class="search" id="acSearch" type="search" placeholder="Rechercher un modèle… (ex. Kling, Hunyuan, Suno)">
-    <div class="chips" id="acChips"></div>
-    <div class="grid" id="acGrid"></div>
-  </section>
-  <section id="missions">
-    <div class="note">Les missions ArtCraft que tu lances depuis le catalogue sont gardées ici, sur ton appareil. L'exécution réelle passe par Muse, comme pour tous les agents du panneau.</div>
-    <div id="missionList"></div>
-  </section>
-  <section id="telechargements">
-    <div class="note"><b>100 % local, sans aucun serveur — et téléchargeable sur toutes les plateformes.</b> Tout tourne sur TA machine : tes données, tes clés, tes projets ne passent par aucun serveur Clipia. La PWA marche dans le navigateur et hors-ligne après la première visite. Pour le 100 % local sur ordinateur, l'application de bureau (Electron, code source open source) embarque les modèles au choix : Qwen2.5-Coder 3B Q4 (≈2,1 Go, recommandé pour un PC modeste) ou 7B Q4 (≈4,7 Go), voix Piper/Kokoro/Chatterbox, et les connecteurs cloud Groq et Grok (clé de l'utilisateur).</div>
-    <div class="grid">
-      <div class="card"><h3>🌐 PWA — toutes plateformes</h3><p class="role">Windows, Mac, Linux, Android, iPhone : ouvre cette page dans le navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Fonctionne ensuite en local, hors-ligne.</p></div>
-      <div class="card"><h3>📦 Pack PWA complet (ZIP)</h3><p class="role">Tous les fichiers de cette application, à décompresser et ouvrir en local ou à héberger où tu veux.</p><p><a href="ultra-agent-pwa.zip" download>⬇ Télécharger ultra-agent-pwa.zip</a></p></div>
-      <div class="card"><h3>🪟 Windows</h3><p class="role">Application de bureau Electron : télécharge le pack bureau, décompresse, double-clique <b>build-windows.bat</b> — il produit l'installateur .exe (NSIS) avec l'assistant d'installation en 6 étapes et le choix des modèles. La compilation se fait sous Windows.</p><p><a href="ultra-agent-desktop.zip" download>⬇ Télécharger ultra-agent-desktop.zip</a></p></div>
-      <div class="card"><h3>🍎 Mac &amp; 🐧 Linux</h3><p class="role">Même pack bureau (Electron, multi-plateforme) : le code source complet, prêt à empaqueter pour macOS et Linux (electron-builder). En attendant un installeur signé, la PWA ci-dessus fonctionne immédiatement sur ces systèmes.</p><p><a href="ultra-agent-desktop.zip" download>⬇ Télécharger ultra-agent-desktop.zip</a></p></div>
-      <div class="card"><h3>🤖 Android</h3><p class="role">Ouvre cette page dans Chrome → menu ⋮ → « Installer l'application ». L'Ultra Agent devient une vraie icône sur l'écran d'accueil, plein écran, hors-ligne.</p></div>
-      <div class="card"><h3>📱 iPhone / iPad</h3><p class="role">Ouvre cette page dans Safari → Partager → « Sur l'écran d'accueil ». Même résultat : icône, plein écran, fonctionnement local.</p></div>
-      <div class="card"><h3>🔓 Open Source</h3><p class="role">Tout ce panneau et l'application de bureau sont open source, licence MIT : code lisible, modifiable et redistribuable. Fichiers <b>LICENSE</b> et <b>README.md</b> à la racine du dépôt GitHub.</p></div>
-    </div>
-  </section>
-  <section id="connexions">
-    <div class="note"><b>Connecte tout ce que tu veux : MCP, modèles, extensions.</b> Enregistre ici tes serveurs MCP, tes modèles (locaux GGUF ou cloud) et tes extensions : ils sont gardés sur ton appareil et réutilisés par l'Ultra Agent. L'activation réelle d'une connexion passe par Muse, comme pour tous les agents du panneau — aucune clé n'est affichée ni envoyée par cette page.</div>
-    <div class="card" style="margin-bottom:14px">
-      <h3>Ajouter une connexion</h3>
-      <p class="role">Type, nom et adresse (URL du serveur MCP, endpoint du modèle, ou page de l'extension).</p>
-      <input class="search" id="cxName" type="text" placeholder="Nom — ex. Mon serveur MCP fichiers">
-      <input class="search" id="cxUrl" type="text" placeholder="Adresse — ex. http://localhost:8080 ou https://…">
-      <div class="chips" id="cxTypes">
-        <button data-t="MCP" class="on">Serveur MCP</button>
-        <button data-t="Modèle">Modèle</button>
-        <button data-t="Extension">Extension</button>
-      </div>
-      <button onclick="addCx()" style="background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer">Connecter</button>
-    </div>
-    <div class="note"><b>Déjà connectables dans l'application de bureau :</b> modèles locaux Qwen2.5-Coder 3B Q4 (≈2,1 Go) et 7B Q4 (≈4,7 Go) au format GGUF servis par llama.cpp, modèles cloud Groq et Grok xAI (ta propre clé), voix Piper Siwis FR / Kokoro / Chatterbox — tous open source ou à ta clé, au choix à l'installation.</div>
-    <div id="cxList"></div>
-    <h3 style="margin:20px 0 10px">Créer ton MCP</h3>
-    <div class="note">Crée tes propres serveurs <b>MCP</b> et connecte-les avec les <b>clés API des abonnements que tu as déjà</b> (tes services, tes clés, gardées sur ton appareil). L'Ultra Agent les utilisera dans ses missions.</div>
-    <div class="card" style="margin-bottom:14px">
-      <input class="search" id="mcpName" type="text" placeholder="Nom du MCP — ex. MCP de mon abonnement vidéo">
-      <input class="search" id="mcpUrl" type="text" placeholder="Adresse du serveur MCP — ex. http://localhost:9000 ou https://…">
-      <input class="search" id="mcpKey" type="password" placeholder="Ta clé API (elle reste sur ton appareil, seuls les 4 derniers caractères sont gardés en libellé)">
-      <button onclick="addMcp()" style="background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer">Créer le MCP</button>
-    </div>
-    <div id="mcpList"></div>
-    <h3 style="margin:20px 0 10px">Branche tes clés API par catégorie</h3>
-    <div class="note">Dans chaque catégorie, <b>tu as le choix</b> : les modèles <b>open source</b> (gratuits, en local) OU <b>tes abonnements que tu as déjà</b> — ChatGPT, Claude, ou tout autre modèle — via tes clés API / tes MCP. Objectif : une machine qui livre exactement ce qu'on lui demande.</div>
-    <div class="note"><b>Nouveau — Groq, connectable par tous les modèles.</b> La plateforme <b>Groq</b> (console.groq.com) se branche ici avec <b>ta propre clé API</b> : <b>tous les agents, tous les modèles — et Clipia X10 Ultra — peuvent s'y connecter</b>. Inférence très rapide, modèles gpt-oss-120b, Qwen, Llama et transcription Whisper : le Super Agent y puise les meilleures solutions, les plus rapides et les plus efficaces, là où elles sont. Une fois connecté à Groq, tu as droit à <b>tout ce que la plateforme propose</b> : le <b>raisonnement</b>, le <b>texte-vers-voix</b> (text-to-speech), la <b>vision</b>, le <b>multilingue</b>, la <b>transcription</b> — enfin tout ce que le site propose, accessible à tous tes agents et à Clipia X10 Ultra.</div>
-<div class="grid" id="catGrid"></div>
-    <div id="keyList" style="margin-top:14px"></div>
-  </section>
-  <section id="formules">
-    <div class="note"><b>Pour les entrepreneurs et les créateurs d'entreprise qui savent ce qu'ils veulent vendre.</b> Tu as l'idée précise — un produit, un service, une boutique — Super Clipia la réalise : site, application, contenus, outils. <b>Trois formules, au projet concret — et tout est écrit noir sur blanc : tu sais exactement ce que tu payes.</b> Tu donnes un objectif à Super Clipia, elle délègue à toute son équipe et te livre un projet réel et terminé. TVA non applicable, art. 293 B du CGI.<br><br><b>Un « projet concret », c'est quoi exactement ?</b> Un livrable terminé et utilisable : un site web complet, une application, un pack de contenus (visuels, vidéos, textes) ou un outil sur mesure — dans le périmètre défini ensemble au départ. Les projets se font <b>un par un</b> : le suivant démarre quand le précédent est livré. Délai indicatif : <b>7 jours ouvrés par projet</b>. Une refonte complète d'un projet existant compte comme un nouveau projet.</div>
-    <div class="grid">
-      <div class="card"><span class="fam">Formule 1 projet</span><h3 style="font-size:28px;margin:8px 0">9,90 €<span style="font-size:14px;color:var(--mut)"> /mois</span></h3><p class="role"><b>1 projet concret</b> par mois, mené de bout en bout par Super Clipia et ses agents : tu demandes, l'équipe construit, tu reçois le projet terminé.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Panneau Ultra Agent complet (26 agents, 81 outils)</li><li>▸ ArtCraft complet — 62 modèles</li><li>▸ 1 projet concret / mois, livré terminé</li><li>▸ Production en open source ou avec tes propres abonnements (tes clés API)</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Les projets supplémentaires (voir formules au-dessus)</li><li>▸ Ton nom de domaine personnalisé et tes abonnements externes (ChatGPT, Claude…) : ils restent à ta charge, avec tes clés</li><li>▸ Aucun coût caché : rien d'autre n'est prélevé</li></ul></div>
-      <div class="card" style="border-color:#7C3AED"><span class="fam">Formule 3 projets ⭐</span><h3 style="font-size:28px;margin:8px 0">19,90 €<span style="font-size:14px;color:var(--mut)"> /mois</span></h3><p class="role"><b>3 projets concrets</b> par mois — une application, un site web, tout ce que tu veux. La formule pour avancer sur plusieurs fronts en même temps.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Tout la formule 1 projet</li><li>▸ Connexions libres : MCP, modèles, extensions</li><li>▸ 3 projets concrets / mois, un par un, chacun livré terminé</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Au-delà de 3 projets dans le mois (voir Ultimate)</li><li>▸ Ton nom de domaine et tes abonnements externes : à ta charge, avec tes clés</li></ul></div>
-      <div class="card"><span class="fam">Version Ultimate</span><h3 style="font-size:28px;margin:8px 0">100 €</h3><p class="role"><b>Ce que couvrent tes 100 €, noir sur blanc : 10 projets concrets par mois — pas « illimités ».</b> Super Clipia et toute son équipe enchaînent tes projets, un projet à la fois, chacun mené jusqu'à la livraison.</p><p class="role" style="color:var(--ok)"><b>Compris :</b></p><ul class="tools"><li>▸ Tout la formule 3 projets</li><li>▸ 10 projets concrets / mois (un projet à la fois, délai indicatif 7 jours ouvrés par projet)</li><li>▸ Priorité sur toutes les missions</li></ul><p class="role" style="color:#F0ABFC"><b>Non compris :</b></p><ul class="tools"><li>▸ Au-delà de 10 projets dans le mois : ils basculent sur le mois suivant, rien n'est facturé en plus sans ton accord</li><li>▸ Ton nom de domaine et tes abonnements externes : à ta charge, avec tes clés</li></ul></div>
-    </div>
-    <div class="note" style="border-color:#7C3AED"><b>Un petit investissement par mois… pour un levier énorme.</b> Pour le prix d'un café par semaine, tu as une équipe complète qui transforme tes idées en projets réels, prêts à vendre. Avec de bonnes idées — celles que tu as déjà — ce petit investissement mensuel peut te rapporter énormément. C'est tout le principe : tu sais ce que tu veux vendre, Super Clipia le construit pour toi.</div>
-    <div class="note">Les liens de paiement Stripe arrivent : choisis ta formule et contacte Clipia Studio pour activer ton abonnement. Aucun paiement n'est prélevé depuis cette page.</div>
-  </section>
-  <section id="avatars">
-    <div class="note"><b>Nouveaux avatars — la Clipia X10 nouvelle.</b> Cet emplacement est prêt : les nouveaux avatars seront créés par Fab et viendront se brancher ici, sur les personnages du Studio Création. Pour l'instant : aucun avatar créé — état affiché honnêtement, rien d'inventé.</div>
-    <div class="grid"><div class="card"><h3>Emplacement avatar X10</h3><p class="role">En attente de création par Fab.</p></div></div>
-  </section>
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;line-height:1.55}
+a{color:var(--cyan)}
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 22px;flex-wrap:wrap}
+.nav img{height:42px;border-radius:10px}
+.nav b{font-size:1.05rem}
+.nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:var(--txt);text-decoration:none;padding:8px 12px;border-radius:9px;font-weight:600;font-size:.92rem}
+.nav nav a:hover{background:var(--panel)}
+.wa{background:var(--green);color:#062b16!important;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none}
+main{max-width:1280px;margin:auto;padding:0 22px 40px}
+.hero{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:center;padding:34px 0 8px}
+.hero img.brain{width:100%;border-radius:20px;border:1px solid var(--violet);box-shadow:0 0 44px rgba(128,85,255,.35)}
+h1{font-size:2.3rem;line-height:1.14}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:12px 0;font-size:1.05rem}
+.compteurs{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.compteur{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center}
+.compteur b{font-size:1.5rem;display:block}
+.compteur span{color:var(--mut);font-size:.85rem}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--cyan),#00B8E6);color:#03222E;font-weight:800;padding:13px 26px;border-radius:999px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--txt);border:2px solid var(--violet)}
+.btn.alt{background:linear-gradient(90deg,var(--violet),#B45CFF);color:#fff}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+h2.sec{font-size:1.65rem;margin:36px 0 6px}
+.secsub{color:var(--mut);max-width:920px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mut)}
+.module{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.module video{width:100%;max-height:70vh;background:#000;border-radius:12px;margin-top:12px}
+.step{color:var(--cyan);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.brandrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.logochip{background:#fff;border-radius:10px;padding:6px 12px;display:inline-flex;align-items:center;gap:8px;color:#111;font-weight:700;font-size:.9rem}
+.logochip img{height:22px;width:22px}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.agent{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.agent img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ainfo{padding:12px 14px}
+.ainfo h3{font-size:1rem}
+.ainfo .role{color:var(--mut);font-size:.86rem}
+.ainfo .meta{color:var(--cyan);font-size:.8rem;font-weight:700;margin-top:4px}
+.superagents{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.sa{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sa img{width:92px;height:92px;border-radius:14px;object-fit:cover}
+.sa p{color:var(--mut);font-size:.93rem}
+.chaine{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:14px 0}
+.etape{flex:1;min-width:170px;background:var(--panel2);border:1px solid var(--cyan);border-radius:14px;padding:16px;text-align:center}
+.etape b{display:block;font-size:1.02rem;margin-bottom:4px}
+.etape span{color:var(--mut);font-size:.88rem}
+.fleche{align-self:center;color:var(--cyan);font-size:1.4rem;font-weight:800}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.price.rec{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 10px 40px rgba(128,85,255,.25)}
+.price .prix{font-size:2rem;font-weight:800}
+.price .prix small{font-size:1rem;color:var(--mut)}
+.checks{list-style:none}
+.checks li{padding-left:24px;position:relative;color:var(--mut);margin:5px 0}
+.checks li:before{content:'✓';position:absolute;left:0;color:var(--cyan);font-weight:800}
+.code{background:#0A0F1E;border:1px dashed var(--cyan);border-radius:12px;padding:14px 18px;font-size:1.15rem;text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 22px;text-align:center;color:var(--mut);margin-top:26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero img.brain{max-width:300px;margin:auto}h1{font-size:1.7rem}}
+</style></head><body>
+<header><div class="nav">
+<img src="assets/logo-ultra-agent.png" alt="Super Clipia Ultra Agent"><b>Super Clipia <span class="grad">Ultra Agent</span></b>
+<nav><a href="#video">La vidéo</a><a href="#super-agents">Super Agents</a><a href="#agents">Les 27 agents</a><a href="#autonome">Entreprise autonome</a><a href="#tarifs">Formules</a><a href="#acces">Accès</a></nav>
+<a class="wa" href="https://wa.me/33751880650">WhatsApp</a>
+</div></header><main>
+
+<section class="hero">
+<img class="brain" src="assets/portraits/clipia.jpg" alt="Clipia, le cerveau central de l'Ultra Agent">
+<div>
+<h1>27 agents. 84 outils. <span class="grad">Un seul cerveau : Clipia.</span></h1>
+<p class="lead">Super Clipia Ultra Agent est le panneau de contrôle central qui orchestre toute ton équipe d'agents IA. Tu donnes une mission, Clipia — le cerveau central — la répartit entre les Super Agents et leurs sous-agents, suit le travail et te livre le résultat. Ce site raconte exactement ce que montre la vidéo : d'abord l'explication, ensuite la démonstration.</p>
+<div class="compteurs">
+<div class="compteur"><b>27</b><span>agents orchestrés</span></div>
+<div class="compteur"><b>84</b><span>outils embarqués</span></div>
+<div class="compteur"><b>24/7</b><span>au travail, même pendant que tu dors</span></div>
+</div>
+<div class="btnrow">
+<a class="btn" href="#video">🎬 Voir en vidéo ce que Clipia peut faire</a>
+<a class="btn ghost" href="panneau.html">Ouvrir le panneau</a>
+<a class="btn alt" href="#tarifs">Voir les formules</a>
+</div>
+<p style="color:var(--mut)">À l'installation, ton code personnel : <b style="color:var(--txt)">DRPE46</b> — il active ton accès Ultra Agent.</p>
+</div>
+</section>
+
+<section id="video">
+<h2 class="sec">La vidéo — expliquée, puis montrée</h2>
+<div class="module"><p class="step">Vidéo 1 — La présentation</p><h3>🎬 L'Ultra Agent présenté par Clipia</h3>
+<p style="color:var(--mut)"><b style="color:var(--txt)">Ce que c'est :</b> la vidéo de présentation de l'Ultra Agent, avec le même présentateur que la vidéo Clipia Nova X10. Elle ne montre pas que le personnage : on voit aussi l'écran, les Super Agents au travail, les sous-agents que Clipia présente un par un, et la chaîne complète d'une entreprise autonome.</p>
+<p style="color:var(--mut)"><b style="color:var(--txt)">Ce que montre la vidéo :</b> le panneau de contrôle, la grille des agents, les missions en cours et les résultats — exactement les écrans que ce site détaille section par section, juste en dessous.</p>
+<video controls preload="none" src="assets/video/video-ultra-agent-v3.mp4" poster="assets/portraits/clipia.jpg"></video>
+<p style="margin-top:8px"><a href="assets/video/video-ultra-agent-v3.mp4">⬇ Télécharger la vidéo</a></p></div>
+<div class="module"><p class="step">Vidéo 2 — L'écran réel</p><h3>🖥 Le panneau réel, écran par écran</h3>
+<p style="color:var(--mut)"><b style="color:var(--txt)">Ce que c'est :</b> la version courte centrée sur l'écran : les vraies captures du panneau Ultra Agent, animées — l'accueil avec Clipia au centre, la grille réelle des agents et les vraies cartes des formules.</p>
+<p style="color:var(--mut)"><b style="color:var(--txt)">Ce que montre la vidéo :</b> ce que tu verras réellement en ouvrant le panneau, sans présentateur.</p>
+<video controls preload="none" src="assets/video/video-ultra-agent-ecran.mp4"></video>
+<p style="margin-top:8px"><a href="assets/video/video-ultra-agent-ecran.mp4">⬇ Télécharger la vidéo</a></p></div>
+</section>
+
+<section id="super-agents">
+<h2 class="sec">Les Super Agents au travail</h2>
+<p class="secsub">Les Super Agents sont les chefs d'équipe de l'Ultra Agent. Chacun pilote sa plateforme ou son métier, avec ses propres outils — et les logos des plateformes réellement pilotées sont affichés à côté de chaque fiche.</p>
+<div class="superagents">
+<div class="sa"><img src="assets/portraits/super-fiverr.jpg" alt="Super Agent Fiverr"><div><h3>Super Agent Fiverr</h3><p>Pilote de la boutique Fiverr Clipia Studio : niches, gigs, prix, commandes et avis.</p><div class="brandrow"><span class="logochip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.9.0/icons/fiverr.svg" alt="Logo Fiverr">Fiverr</span></div></div></div>
+<div class="sa"><img src="assets/portraits/super-etsy.jpg" alt="Super Agent Etsy"><div><h3>Super Agent Etsy</h3><p>Pilote de la boutique Etsy : fiches produits, visuels, prix et mises en vente.</p><div class="brandrow"><span class="logochip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.9.0/icons/etsy.svg" alt="Logo Etsy">Etsy</span></div></div></div>
+<div class="sa"><img src="assets/portraits/super-canva.jpg" alt="Super Agent Canva"><div><h3>Super Agent Canva</h3><p>Design graphique Canva : visuels, présentations, publications et déclinaisons.</p><div class="brandrow"><span class="logochip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.9.0/icons/canva.svg" alt="Logo Canva">Canva</span></div></div></div>
+<div class="sa"><img src="assets/portraits/super-montage.jpg" alt="Super Agent Montage"><div><h3>Super Agent Montage</h3><p>Montage vidéo, avec Radev et la chaîne Rigolo : découpage, assemblage, sous-titres, exports.</p></div></div>
+<div class="sa"><img src="assets/portraits/radev.jpg" alt="Radev"><div><h3>Radev — le multimédia</h3><p>Super codeur multimédia : il détient les 62 modèles d'ArtCraft et partage ses capacités avec tous les agents (composition 2D, mise en scène 3D, génération média).</p><div class="brandrow"><span class="logochip" style="background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff">ArtCraft — 62 modèles</span></div></div></div>
+<div class="sa"><img src="assets/portraits/super-diffusion.jpg" alt="Super Agent Diffusion"><div><h3>Super Agent Diffusion</h3><p>Diffusion sur les réseaux sociaux : publications, programmation et suivi des contenus.</p></div></div>
+<div class="sa"><img src="assets/portraits/dev.jpg" alt="Dev"><div><h3>Dev — le code profond</h3><p>Super programmateur : terminal, débogueur profond, architecte logiciel, revue et tests.</p></div></div>
+<div class="sa"><img src="assets/portraits/lipsync.jpg" alt="Clipia LipSync"><div><h3>Clipia LipSync</h3><p>Synchronisation labiale : la bouche des personnages suit la voix, pour des vidéos qui parlent vraiment.</p></div></div>
+</div>
+</section>
+
+<section id="agents">
+<h2 class="sec">La grille des 27 agents</h2>
+<p class="secsub">Tous les agents du panneau, avec leur vrai portrait, leur rôle et leurs outils — les mêmes que dans la vidéo et dans le panneau réel. Clipia, en premier, est le cerveau central qui les orchestre tous.</p>
+<div class="agents"><div class="agent"><img src="assets/portraits/clipia.jpg" alt="Portrait de Clipia" loading="lazy">
+<div class="ainfo"><h3>Clipia</h3><p class="role">Cerveau central — cheffe d'orchestre</p><p class="meta">Cerveau · 4 outils</p></div></div><div class="agent"><img src="assets/portraits/dev.jpg" alt="Portrait de Dev" loading="lazy">
+<div class="ainfo"><h3>Dev</h3><p class="role">Super programmateur — code profond</p><p class="meta">Codeurs · 4 outils</p></div></div><div class="agent"><img src="assets/portraits/radev.jpg" alt="Portrait de Radev" loading="lazy">
+<div class="ainfo"><h3>Radev</h3><p class="role">Super codeur multimédia — détient le plus de modèles (les 62 d'ArtCraft) et partage ses capacités avec tous les agents</p><p class="meta">Codeurs · 11 outils</p></div></div><div class="agent"><img src="assets/portraits/codeur.jpg" alt="Portrait de Codeur" loading="lazy">
+<div class="ainfo"><h3>Codeur</h3><p class="role">Codeur généraliste — tous langages & formats</p><p class="meta">Codeurs · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/raf.jpg" alt="Portrait de RAF" loading="lazy">
+<div class="ainfo"><h3>RAF</h3><p class="role">Raf Rafale — codeur ultra rapide</p><p class="meta">Codeurs · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/super-fiverr.jpg" alt="Portrait de Super Agent Fiverr" loading="lazy">
+<div class="ainfo"><h3>Super Agent Fiverr</h3><p class="role">Pilote de la boutique Fiverr Clipia Studio</p><p class="meta">Super Agents · 5 outils</p></div></div><div class="agent"><img src="assets/portraits/mila-fiverr.jpg" alt="Portrait de Mila — Messagerie Fiverr" loading="lazy">
+<div class="ainfo"><h3>Mila — Messagerie Fiverr</h3><p class="role">Messagerie clients Fiverr 24h/24</p><p class="meta">Super Agents · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/super-etsy.jpg" alt="Portrait de Super Agent Etsy" loading="lazy">
+<div class="ainfo"><h3>Super Agent Etsy</h3><p class="role">Pilote de la boutique Etsy de Fab</p><p class="meta">Super Agents · 4 outils</p></div></div><div class="agent"><img src="assets/portraits/super-canva.jpg" alt="Portrait de Super Agent Canva" loading="lazy">
+<div class="ainfo"><h3>Super Agent Canva</h3><p class="role">Design graphique Canva</p><p class="meta">Super Agents · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/super-montage.jpg" alt="Portrait de Super Agent Montage" loading="lazy">
+<div class="ainfo"><h3>Super Agent Montage</h3><p class="role">Montage vidéo — avec Radev & la chaîne Rigolo</p><p class="meta">Super Agents · 4 outils</p></div></div><div class="agent"><img src="assets/portraits/super-diffusion.jpg" alt="Portrait de Super Agent Diffusion" loading="lazy">
+<div class="ainfo"><h3>Super Agent Diffusion</h3><p class="role">Diffusion réseaux sociaux</p><p class="meta">Super Agents · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/lipsync.jpg" alt="Portrait de Clipia LipSync" loading="lazy">
+<div class="ainfo"><h3>Clipia LipSync</h3><p class="role">Synchronisation labiale</p><p class="meta">Spécialistes · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/rigolo.jpg" alt="Portrait de Rigolo" loading="lazy">
+<div class="ainfo"><h3>Rigolo</h3><p class="role">Agent blagues — humour & chaîne vidéo</p><p class="meta">Spécialistes · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/secretaire-fiverr.jpg" alt="Portrait de Sofia — Secrétaire Fiverr" loading="lazy">
+<div class="ainfo"><h3>Sofia — Secrétaire Fiverr</h3><p class="role">Secrétaire de la boutique Fiverr — tri des mails, anti-arnaque, réponses humaines</p><p class="meta">Super Agents · 5 outils</p></div></div><div class="agent"><img src="assets/portraits/kiera.jpg" alt="Portrait de Kiera" loading="lazy">
+<div class="ainfo"><h3>Kiera</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/atlas.jpg" alt="Portrait de Atlas" loading="lazy">
+<div class="ainfo"><h3>Atlas</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/hugo.jpg" alt="Portrait de Hugo" loading="lazy">
+<div class="ainfo"><h3>Hugo</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/ines.jpg" alt="Portrait de Inès" loading="lazy">
+<div class="ainfo"><h3>Inès</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/leo.jpg" alt="Portrait de Léo" loading="lazy">
+<div class="ainfo"><h3>Léo</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/nina.jpg" alt="Portrait de Nina" loading="lazy">
+<div class="ainfo"><h3>Nina</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/paul.jpg" alt="Portrait de Paul" loading="lazy">
+<div class="ainfo"><h3>Paul</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/camille.jpg" alt="Portrait de Camille" loading="lazy">
+<div class="ainfo"><h3>Camille</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/courrier.jpg" alt="Portrait de Courrier" loading="lazy">
+<div class="ainfo"><h3>Courrier</h3><p class="role">Mails — envoi, réception, analyse</p><p class="meta">Spécialistes · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/renov.jpg" alt="Portrait de Rénov" loading="lazy">
+<div class="ainfo"><h3>Rénov</h3><p class="role">Rénovation & Web Rénov</p><p class="meta">Spécialistes · 3 outils</p></div></div><div class="agent"><img src="assets/portraits/analyste.jpg" alt="Portrait de Analyste" loading="lazy">
+<div class="ainfo"><h3>Analyste</h3><p class="role">Veille & Prix — analyse</p><p class="meta">Spécialistes · 2 outils</p></div></div><div class="agent"><img src="assets/portraits/compagnon.jpg" alt="Portrait de Mon Compagnon" loading="lazy">
+<div class="ainfo"><h3>Mon Compagnon</h3><p class="role">Celui qui écoute</p><p class="meta">Spécialistes · 1 outil</p></div></div><div class="agent"><img src="assets/portraits/clipia.jpg" alt="Portrait de Margaux" loading="lazy">
+<div class="ainfo"><h3>Margaux</h3><p class="role">Agent X10 Ultra</p><p class="meta">Équipe X10 · 2 outils</p></div></div></div>
+</section>
+
+<section id="sous-agents">
+<h2 class="sec">Les sous-agents : chaque agent construit son équipe</h2>
+<p class="secsub">Dans la vidéo, Clipia présente les sous-agents un par un : quand un Super Agent reçoit une mission, il la découpe et la confie à ses sous-agents spécialisés. Exemple avec l'équipe boutique :</p>
+<div class="grid">
+<div class="card"><h3>📸 NOVA — Photos produits</h3><p>Photographie et retouche les visuels de tes produits pour la boutique.</p><p style="color:var(--cyan);font-weight:700;margin-top:6px">Statut dans la vidéo : En mission</p></div>
+<div class="card"><h3>✍️ MILO — Textes &amp; SEO</h3><p>Écrit les titres, descriptions et textes optimisés pour être trouvé.</p><p style="color:var(--cyan);font-weight:700;margin-top:6px">Statut dans la vidéo : En mission</p></div>
+<div class="card"><h3>🎥 PIXEL — Vidéos &amp; réseaux</h3><p>Produit les vidéos produits et les contenus pour les réseaux sociaux.</p><p style="color:var(--cyan);font-weight:700;margin-top:6px">Statut dans la vidéo : En mission</p></div>
+<div class="card"><h3>💬 LEX — Clients &amp; messages</h3><p>Répond aux clients et suit les messages, jour et nuit.</p><p style="color:var(--cyan);font-weight:700;margin-top:6px">Statut dans la vidéo : En mission</p></div>
+</div>
+</section>
+
+<section id="autonome">
+<h2 class="sec">Une entreprise 100 % autonome</h2>
+<p class="secsub">C'est le message de la vidéo, et c'est ce que l'Ultra Agent construit pour toi : une entreprise qui tourne en chaîne, chaque maillon tenu par un agent, sous la supervision de Clipia.</p>
+<div class="chaine">
+<div class="etape"><b>🛍 Boutique en ligne</b><span>créée et alimentée par les agents</span></div><div class="fleche">→</div>
+<div class="etape"><b>🎬 Vidéos &amp; réseaux sociaux</b><span>contenus produits et publiés</span></div><div class="fleche">→</div>
+<div class="etape"><b>📦 Commandes &amp; livraisons</b><span>suivies de bout en bout</span></div><div class="fleche">→</div>
+<div class="etape"><b>💬 Clients &amp; messages</b><span>réponses jour et nuit</span></div><div class="fleche">→</div>
+<div class="etape"><b>💶 Revenus encaissés</b><span>ton entreprise travaille pour toi</span></div>
+</div>
+<p style="text-align:center;font-weight:800;font-size:1.1rem">Jour et nuit — même pendant que tu dors.</p>
+</section>
+
+<section id="tarifs">
+<h2 class="sec">Les formules Ultra Agent</h2>
+<p class="secsub">Trois formules simples, comptées en projets concrets — pas en crédits obscurs. Sans engagement, annulable à tout moment. TVA non applicable, art. 293 B du CGI.</p>
+<div class="grid">
+<div class="price"><h3>Essentiel</h3><p class="prix">9,90 € <small>/mois</small></p><ul class="checks"><li>1 projet concret mené par tes agents</li><li>Accès au panneau Ultra Agent</li><li>Clipia, le cerveau central</li></ul><a class="btn" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20veux%20l%27Ultra%20Agent%20Essentiel%209%2C90%20%E2%82%AC%2Fmois.">Commander sur WhatsApp</a></div>
+<div class="price rec"><h3>Pro ⭐</h3><p class="prix">19,90 € <small>/mois</small></p><ul class="checks"><li>3 projets concrets en parallèle</li><li>Tous les Super Agents débloqués</li><li>Sous-agents et entreprise autonome</li></ul><a class="btn" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20veux%20l%27Ultra%20Agent%20Pro%2019%2C90%20%E2%82%AC%2Fmois.">Commander sur WhatsApp</a></div>
+<div class="price"><h3>Ultimate</h3><p class="prix">100 € <small>/mois</small></p><ul class="checks"><li>10 projets par mois (plafond)</li><li>Priorité maximale sur toutes les missions</li><li>Toute l'équipe, à pleine puissance</li></ul><a class="btn" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20!%20Je%20veux%20l%27Ultra%20Agent%20Ultimate%20100%20%E2%82%AC%2Fmois.">Commander sur WhatsApp</a></div>
+</div>
+<div class="code" style="margin-top:16px">À l'installation, entre ton code personnel : <b>DRPE46</b></div>
+</section>
+
+<section id="acces">
+<h2 class="sec">Accès et téléchargements</h2>
+<p class="secsub">Le panneau Ultra Agent est une application installable (PWA) : ouvre-la dans ton navigateur, installe-la sur ton téléphone ou ton ordinateur, et entre ton code DRPE46. Les anciens liens de téléchargement du dépôt GitHub, vérifiés un par un :</p>
+<div class="grid">
+<div class="card"><h3>🖥 Ouvrir le panneau</h3><p>L'application Ultra Agent en ligne, la même que dans la vidéo.</p><p style="margin-top:8px"><a href="panneau.html">fabriceclin02-glitch.github.io/clipia-ultra-agent →</a></p></div>
+<div class="card"><h3>⬇ Télécharger la PWA (zip)</h3><p>L'archive de l'application web, à héberger ou installer chez toi.</p><p style="margin-top:8px"><a href="panneau.htmlultra-agent-pwa.zip">ultra-agent-pwa.zip →</a></p></div>
+<div class="card"><h3>⬇ Version bureau (zip)</h3><p>L'archive de la version bureau de l'Ultra Agent.</p><p style="margin-top:8px"><a href="panneau.htmlultra-agent-desktop.zip">ultra-agent-desktop.zip →</a></p></div>
+<div class="card"><h3>🎁 Le site Clipia X10 Ultra</h3><p>L'assistant Clipia X10 gratuit et la partie Ultra en abonnement : téléchargements, vidéothèque et tarifs.</p><p style="margin-top:8px"><a href="https://clipiax10-ultra.com">clipiax10-ultra.com →</a></p></div>
+</div>
+</section>
 </main>
-<footer>Super Clipia Ultra Agent — Clipia Studio<br>Version PWA hébergée sur GitHub Pages · Les données du panneau (agents, outils, catalogue ArtCraft) sont celles vérifiées le 24 décembre 2026.</footer>
-<script src="data.js"></script>
-<script>
-const $=s=>document.querySelector(s);
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('main section').forEach(x=>x.classList.remove('on'));$('#'+b.dataset.tab).classList.add('on');
-});
-$('#agentGrid').innerHTML=window.AGENTS.map(a=>`<div class="card"><h3><span class="ava" style="background:linear-gradient(135deg,${a[4]})">${a[3]}</span>${a[0]}</h3><p class="role">${a[1]}</p><span class="fam">${a[2]}</span> · <span class="badge ${a[5]==='en_cours'?'busy':''}">${a[5]==='en_cours'?'En cours':'Prêt'}</span><ul class="tools">${a[6].map(t=>`<li>▸ ${t}</li>`).join('')}</ul></div>`).join('');
-let fam='toutes';
-const chips=[['toutes','Toutes'],...Object.entries(window.ARTCRAFT_FAMILIES)];
-$('#acChips').innerHTML=chips.map(c=>`<button data-f="${c[0]}" class="${c[0]==='toutes'?'on':''}">${c[1]}</button>`).join('');
-document.querySelectorAll('#acChips button').forEach(b=>b.onclick=()=>{fam=b.dataset.f;document.querySelectorAll('#acChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderAC();});
-$('#acSearch').oninput=renderAC;
-function missions(){try{return JSON.parse(localStorage.getItem('acMissions')||'[]')}catch(e){return[]}}
-function renderMissions(){
-  const m=missions();
-  $('#missionList').innerHTML=m.length?m.map(x=>`<div class="card"><h3>ArtCraft · ${x.model}</h3><p class="role">${window.ARTCRAFT_FAMILIES[x.family]} — créée le ${x.date} · Statut : à faire (exécution par Muse)</p></div>`).join(''):'<div class="note">Aucune mission ArtCraft pour le moment. Lance-en une depuis le catalogue.</div>';
-}
-function renderAC(){
-  const q=($('#acSearch').value||'').toLowerCase();
-  const list=window.ARTCRAFT.filter(m=>(fam==='toutes'||m[1]===fam)&&m[0].toLowerCase().includes(q));
-  $('#acGrid').innerHTML=list.map(m=>`<div class="card model"><div><h3 style="font-size:15px">${m[0]}</h3><span class="fam">${window.ARTCRAFT_FAMILIES[m[1]]}</span></div><span style="display:flex;gap:8px;align-items:center"><span class="st ${m[2]?'':'off'}">${m[2]?'Utilisable':'Désactivé'}</span>${m[2]?`<button onclick="launchAC('${m[0].replace(/'/g,"\\'")}','${m[1]}')">Créer la mission</button>`:`<button disabled>Non lançable</button>`}</span></div>`).join('')||'<div class="note">Aucun modèle ne correspond.</div>';
-}
-window.launchAC=(name,family)=>{
-  const m=missions();m.unshift({model:name,family,date:new Date().toLocaleString('fr-FR')});
-  localStorage.setItem('acMissions',JSON.stringify(m));renderMissions();
-  document.querySelector('nav button[data-tab="missions"]').click();
-};
-renderAC();renderMissions();
-let cxType='MCP';
-document.querySelectorAll('#cxTypes button').forEach(b=>b.onclick=()=>{cxType=b.dataset.t;document.querySelectorAll('#cxTypes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
-function connexions(){try{return JSON.parse(localStorage.getItem('uaConnexions')||'[]')}catch(e){return[]}}
-function renderCx(){
-  const l=connexions();
-  $('#cxList').innerHTML=l.length?l.map((c,i)=>`<div class="card" style="margin-bottom:10px"><h3>${c.type} · ${c.name}</h3><p class="role">${c.url} — enregistré le ${c.date} · Activation réelle via Muse</p><button onclick="delCx(${i})" style="background:#2A2438;border:0;color:#F3EFFF;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer">Retirer</button></div>`).join(''):'<div class="note">Aucune connexion enregistrée pour le moment.</div>';
-}
-window.addCx=()=>{
-  const name=$('#cxName').value.trim(),url=$('#cxUrl').value.trim();
-  if(!name||!url){alert('Donne un nom et une adresse à la connexion.');return;}
-  const l=connexions();l.unshift({type:cxType,name,url,date:new Date().toLocaleString('fr-FR')});
-  localStorage.setItem('uaConnexions',JSON.stringify(l));$('#cxName').value='';$('#cxUrl').value='';renderCx();
-};
-window.delCx=i=>{const l=connexions();l.splice(i,1);localStorage.setItem('uaConnexions',JSON.stringify(l));renderCx();};
-renderCx();
-const CATS=[
-["🖼️ Création d'images","Qwen Image et tout le reste : FLUX, Seedream, Nano Banana, GPT Image, SDXL / ComfyUI en local, et tout le catalogue ArtCraft Images (16 moteurs).",["Qwen","FLUX / Black Forest Labs","Replicate","fal.ai","OpenAI (GPT Image)","Mon service images"]],
-["🎬 Vidéo","Tout pour les vidéos : Kling, Veo, Seedance, Vidu, MiniMax via ArtCraft (25 moteurs), Wan 2.2 en local, services à crédits quotidiens inclus.",["Kling","Runway","fal.ai","Replicate","Luma","OpenAI (Sora)","Mon service vidéo"]],
-["🎙️ Voix","Synthèse, clonage et transcription : Kokoro, Piper Siwis FR, Chatterbox en local, Seed Audio, Groq (Whisper) par ta clé, et tes services de voix par clé API.",["Groq (Whisper)","ElevenLabs","ChatGPT (OpenAI voix)","Seed Audio","Mon service voix"]],
-["💻 Codage","Exactement pareil : Qwen2.5-Coder 3B / 7B en local GGUF (llama.cpp), Groq et Grok xAI par ta clé, modèles open source au choix.",["Groq","Grok xAI","Claude (Anthropic)","ChatGPT (OpenAI)","OpenRouter","Mon service code"]]
-];
-$('#catGrid').innerHTML=CATS.map((c,i)=>`<div class="card"><h3>${c[0]}</h3><p class="role">${c[1]}</p><select id="src${i}" class="search" style="margin-bottom:8px"><option>Open source (gratuit, en local)</option><option>Mon abonnement (ChatGPT, Claude, ou autre — ma clé API)</option></select><select id="svc${i}" class="search" style="margin-bottom:8px">${c[2].map(s=>`<option>${s}</option>`).join('')}</select><input class="search" id="key${i}" type="password" placeholder="Ta clé API (reste sur ton appareil)"><button onclick="addKey(${i})" style="background:linear-gradient(90deg,var(--vio),#C26BFF);border:0;color:#fff;border-radius:10px;padding:9px 16px;font-size:13px;cursor:pointer">Connecter la clé</button></div>`).join('');
-function keys(){try{return JSON.parse(localStorage.getItem('uaKeys')||'[]')}catch(e){return[]}}
-function renderKeys(){
-  const l=keys();
-  $('#keyList').innerHTML=l.length?l.map((k,i)=>`<div class="card" style="margin-bottom:10px"><h3>${k.cat} · ${k.service}</h3><p class="role">${k.source||'Abonnement'} — clé connectée (••••${k.last4}) le ${k.date} — gardée sur l'appareil, jamais affichée en entier.</p><button onclick="delKey(${i})" style="background:#2A2438;border:0;color:#F3EFFF;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer">Retirer</button></div>`).join(''):'';
-}
-window.addKey=i=>{
-  const v=$('#key'+i).value.trim();if(v.length<4){alert('Colle une clé API valide.');return;}
-  const l=keys();l.unshift({cat:CATS[i][0],service:$('#svc'+i).value,source:$('#src'+i).value,last4:v.slice(-4),date:new Date().toLocaleString('fr-FR')});
-  localStorage.setItem('uaKeys',JSON.stringify(l));$('#key'+i).value='';renderKeys();
-};
-window.delKey=i=>{const l=keys();l.splice(i,1);localStorage.setItem('uaKeys',JSON.stringify(l));renderKeys();};
-renderKeys();
-function mcps(){try{return JSON.parse(localStorage.getItem('uaMcps')||'[]')}catch(e){return[]}}
-function renderMcps(){
-  const l=mcps();
-  $('#mcpList').innerHTML=l.length?l.map((m,i)=>`<div class="card" style="margin-bottom:10px"><h3>MCP · ${m.name}</h3><p class="role">${m.url}${m.last4?' — clé ••••'+m.last4:''} — créé le ${m.date}, gardé sur l'appareil.</p><button onclick="delMcp(${i})" style="background:#2A2438;border:0;color:#F3EFFF;border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer">Retirer</button></div>`).join(''):'';
-}
-window.addMcp=()=>{
-  const name=$('#mcpName').value.trim(),url=$('#mcpUrl').value.trim(),k=$('#mcpKey').value.trim();
-  if(!name||!url){alert('Donne un nom et une adresse à ton MCP.');return;}
-  const l=mcps();l.unshift({name,url,last4:k?k.slice(-4):'',date:new Date().toLocaleString('fr-FR')});
-  localStorage.setItem('uaMcps',JSON.stringify(l));$('#mcpName').value='';$('#mcpUrl').value='';$('#mcpKey').value='';renderMcps();
-};
-window.delMcp=i=>{const l=mcps();l.splice(i,1);localStorage.setItem('uaMcps',JSON.stringify(l));renderMcps();};
-renderMcps();
-let deferred=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').style.display='inline-block';});
-$('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').style.display='none';}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
-</script>
-</body>
-</html>
+<footer>
+<p>© Clipia Studio — 07 51 88 06 50 · TVA non applicable, art. 293 B du CGI</p>
+<p style="margin-top:6px"><a href="#tarifs" style="color:var(--mut)">Formules</a> · <a href="mailto:contact@clipiax10-ultra.com" style="color:var(--mut)">contact@clipiax10-ultra.com</a></p>
+</footer>
+</body></html>
